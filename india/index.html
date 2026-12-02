@@ -424,7 +424,7 @@ function runSim(withBrake){
   document.getElementById('runStatus').textContent='Running…';
   var start=Date.now(), dur=2600;
   function frame(){
-    var p=Math.min(1,(Date.now()-start)/dur); drawBase(p,withBrake); setRecords(Math.floor(p*5.99));
+    var p=Math.min(1,(Date.now()-start)/dur); drawBase(p,withBrake); setRecords(withBrake? Math.floor(p*5.99) : Math.min(1,Math.floor(p*5.99)));
     var loops = withBrake? Math.round(2+p*1) : Math.round(2+p*scenarios[current].loops);
     document.getElementById('mLoops').textContent=loops;
     document.getElementById('mTokens').textContent= withBrake? Math.round(18+p*22)+'k tokens' : Math.round(18+p*160)+'k tokens';
