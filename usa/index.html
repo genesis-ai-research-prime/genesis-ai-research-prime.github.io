@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Genesis AI Research USA — Turing Brake™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f4; --surface:#ffffff; --surface2:#eef1ee; --ink:#0c1a2e; --muted:#5b687a; --line:#dde2da;
+  --navy:#0b1d33; --navy2:#122a47; --red:#b22234; --red-dark:#8c1a29; --teal:#0e7a6b; --amber:#d98a00; --green:#178a4c;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a111c; --surface:#101b2b; --surface2:#162437; --ink:#eef2f7; --muted:#a8b4c2; --line:#23344a; --navy:#eef2f7; --navy2:#dbe6f2; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth;overflow-x:clip} body{margin:0;overflow-x:clip;max-width:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,video,iframe{max-width:100%}
+.hero>div,.demo-grid>*,.gauge>div,.people>*,.faq>*,.grid3>*,.section-head>div{min-width:0}
+h1,h2,h3,blockquote{text-wrap:balance} p,.lede,.pitch-box{text-wrap:pretty}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.04em;font-size:13px;line-height:1.35;text-transform:uppercase}
+.brand span{color:var(--red)} .brand small{display:block;font-family:IBM Plex Mono,monospace;font-weight:500;letter-spacing:.14em;font-size:10px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.top-links{display:flex;gap:8px;flex-wrap:wrap}
+.top-links a{font-size:13px;font-weight:600;text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.top-links a.primary{background:var(--red);color:white;border-color:var(--red)}
+.release-strip{background:var(--navy);color:#eef2f7;border-bottom:4px solid var(--red)}
+@media(prefers-color-scheme:dark){.release-strip{background:#050b14}}
+.release-inner{max-width:1180px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-family:IBM Plex Mono,monospace;font-size:11px;line-height:1.6;letter-spacing:.1em;text-transform:uppercase}
+.release-brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#fff}
+.star5{width:24px;height:24px;flex:0 0 auto;background:#ffffff;clip-path:polygon(50.0% 0.0%, 61.2% 34.6%, 97.6% 34.5%, 68.1% 55.9%, 79.4% 90.5%, 50.0% 69.0%, 20.6% 90.5%, 31.9% 55.9%, 2.4% 34.5%, 38.8% 34.6%)}
+.release-inner .dim{color:#aebdd0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{padding:58px 0 28px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start;position:relative;isolation:isolate}
+.hero:before{content:"US—01";position:absolute;right:4px;top:16px;z-index:-1;font-family:Archivo,sans-serif;font-size:clamp(76px,10.5vw,128px);font-weight:900;line-height:1;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px var(--line);opacity:.5;pointer-events:none}
+.hero:after{content:"";position:absolute;left:-20px;top:64px;bottom:34px;width:3px;background:var(--red);opacity:.9}
+.kicker{font-family:IBM Plex Mono,monospace;font-size:11px;line-height:1.45;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:28px;height:2px;background:var(--red);display:inline-block}
+h1{font-family:Archivo,sans-serif;font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.032em;margin:18px 0 14px;font-weight:900}
+h1 em{font-style:normal;color:var(--red)}
+.hero-sub{font-family:Archivo,sans-serif;font-size:clamp(19px,2.4vw,24px);font-weight:800;line-height:1.25;letter-spacing:-.015em;margin:0 0 16px;color:var(--ink)}
+.hero-sub em{font-style:normal;color:var(--red)}
+.lede{font-size:19px;line-height:1.62;color:var(--muted);max-width:640px;margin:0}
+.lede strong{color:var(--ink)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;font-weight:700;font-size:15px;line-height:1.3;text-decoration:none;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red)} .btn-navy{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.hero-card{background:var(--navy);color:#eef2f7;border-radius:22px;padding:26px;position:relative;overflow:hidden}
+@media(prefers-color-scheme:dark){.hero-card{background:#162a45}}
+.hero-card h3{font-family:Archivo,sans-serif;font-size:22px;line-height:1.22;margin:12px 0 10px}
+.hero-card p{color:#c2cedd;font-size:15px;line-height:1.6}
+.hero-card .kicker{padding-right:108px}
+.prerelease-stamp{position:absolute;top:18px;right:18px;transform:rotate(4deg);border:1.5px solid #f2a65e;color:#ffc794;padding:6px 9px;font-family:IBM Plex Mono,monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:rgba(200,100,0,.16)}
+.power-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:18px 0 4px;background:var(--navy);color:#eef2f7;border-radius:18px;overflow:hidden}
+@media(prefers-color-scheme:dark){.power-strip{background:#050b14;border:1px solid var(--line)}}
+.power-strip div{padding:20px 22px;border-right:1px solid rgba(255,255,255,.14)}
+.power-strip div:last-child{border-right:0}
+.power-strip b{font-family:Archivo,sans-serif;font-size:18px;display:block;line-height:1.25;margin-bottom:8px}
+.power-strip span{font-size:14px;line-height:1.55;color:#c2cedd;display:block}
+.power-strip b em{font-style:normal;color:#bcd2f5}
+.pitch-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;margin-top:16px;font-size:15px;line-height:1.6;color:#eef2f7}
+.pitch-box b{color:#fff}
+.meta-row{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:20px;font-family:IBM Plex Mono,monospace;font-size:11px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{font-family:Archivo,sans-serif;font-size:28px;display:block;line-height:1.05;letter-spacing:-.015em}
+.stat span{font-size:13px;color:var(--muted);display:block;margin-top:8px;line-height:1.45}
+section{padding:44px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px 24px;flex-wrap:wrap;margin-bottom:20px}
+.section-head>div{flex:1 1 400px;min-width:0}
+.section-head h2{font-family:Archivo,sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.018em;margin:10px 0 0}
+.section-head p{color:var(--muted);max-width:560px;margin:0;flex:1 1 320px;line-height:1.6}
+/* DEMO */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(12,26,46,.09)}
+.demo-top{background:var(--navy);color:#fff;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;border-bottom:5px solid var(--red)}
+@media(prefers-color-scheme:dark){.demo-top{background:#0e223c}}
+.demo-top h3{font-family:Archivo,sans-serif;font-size:24px;line-height:1.2;margin:0}
+.demo-top p{margin:6px 0 0;color:#b9c7d8;font-size:14px;line-height:1.55;max-width:520px}
+.demo-top .status{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35);color:#fff}
+.scenarios{display:flex;gap:8px;flex-wrap:wrap;padding:18px 20px 0}
+.chip{border:1px solid var(--line);background:var(--surface2);padding:9px 14px;border-radius:999px;font-weight:600;font-size:13px;line-height:1.35;cursor:pointer}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.demo-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:0}
+.chart-wrap{padding:20px;border-right:1px solid var(--line)}
+.chart-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+#chartTitle{font-family:Archivo,sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.toggle{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px}
+.toggle button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
+.toggle button.on-brake{background:var(--teal);color:white}
+.toggle button.on-free{background:var(--red);color:white}
+canvas{width:100%;max-width:100%;height:260px;display:block;background:linear-gradient(to bottom, transparent 0%, transparent 100%);border:1px solid var(--line);border-radius:14px}
+.chart-wrap{overflow:hidden}
+.legend{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:12px;line-height:1.5;color:var(--muted);margin-top:10px;font-family:IBM Plex Mono,monospace}
+.legend i{width:22px;height:3px;display:inline-block;vertical-align:middle;margin-right:6px}
+.run-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.status{font-family:IBM Plex Mono,monospace;font-size:12px;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.side{padding:20px;display:flex;flex-direction:column;gap:12px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.metric span{font-size:13px;color:var(--muted)} .metric b{font-family:IBM Plex Mono,monospace;font-size:20px}
+.energy-wrap{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--surface2)}
+.energy-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.energy-track{height:12px;border-radius:999px;background:color-mix(in srgb,var(--line) 65%, transparent);overflow:hidden;margin:10px 0 8px}
+.energy-fill{height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .18s linear,background .2s}
+.energy-wrap p{font-size:11.5px;line-height:1.45;color:var(--muted);margin:0}
+.verdict{border-radius:14px;padding:16px;font-size:14px;line-height:1.6}
+.verdict.good{background:#e6f4ec;border:1px solid #bfe3cc;color:#124d2a}
+.verdict.bad{background:#fdebec;border:1px solid #f3c2c6;color:#6d0f18}
+@media(prefers-color-scheme:dark){.verdict.good{background:#123324;color:#bfe9cf}.verdict.bad{background:#3a1418;color:#f0c2c6}}
+.records{border-top:1px solid var(--line);padding:20px}
+.records h4{font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;color:var(--muted)}
+.record-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.record{border:1px solid var(--line);border-radius:12px;padding:12px 14px;opacity:.55;transition:.3s;background:var(--surface)}
+.record.lit{opacity:1;border-color:var(--teal)}
+.record b{font-size:13px;line-height:1.35;display:block} .record span{font-size:12px;color:var(--muted);line-height:1.5;display:block;margin-top:4px}
+.record code{font-family:IBM Plex Mono,monospace;font-size:11px;color:var(--teal)}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.power-ledger{display:grid;gap:10px;margin-bottom:14px}
+.ledger-row{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:15px 18px;background:var(--surface)}
+.ledger-row span{font-family:IBM Plex Mono,monospace;font-size:11px;line-height:1.5;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.ledger-row p{margin:0;font-size:15px;line-height:1.55}
+.ledger-row.bad span{color:var(--red)} .ledger-row.good span{color:var(--teal)}
+.skunk-note{margin-top:14px;border:1.5px dashed color-mix(in srgb,var(--red) 55%, var(--line));border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:230px 1fr;gap:18px;background:var(--surface)}
+.skunk-note b{font-family:Archivo,sans-serif;font-size:17px;display:block}
+.skunk-note span{font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.skunk-note p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+/* CARDS */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-family:Archivo,sans-serif;font-size:19px;margin:12px 0 8px;line-height:1.25}
+.card p{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+.faq .card h3{margin-top:0}
+.num{width:36px;height:36px;border-radius:50%;background:var(--red);color:white;display:grid;place-items:center;font-family:IBM Plex Mono,monospace;font-weight:700;font-size:14px}
+.num.teal{background:var(--teal)} .num.navy{background:var(--navy);color:var(--bg)}
+.gauge{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;overflow:hidden;max-width:100%}
+.bar{height:18px;border-radius:999px;background:linear-gradient(90deg,#178a4c 0 82%,#e6b800 82% 88%,#d80621 88% 100%);position:relative;margin:38px 0 10px}
+.marker{position:absolute;top:-26px;left:85%;transform:translateX(-50%);text-align:center;font-family:IBM Plex Mono,monospace;font-size:11px;line-height:1.3;font-weight:700;white-space:nowrap}
+.marker:after{content:"";display:block;width:2px;height:14px;background:var(--ink);margin:3px auto 0}
+.scale{display:flex;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;font-family:IBM Plex Mono,monospace;font-size:10.5px;line-height:1.45;color:var(--muted)}
+.scale span{min-width:0}
+.scale span:nth-child(2),.scale span:nth-child(3){text-align:center}
+.stack{display:grid;gap:10px}
+.layer{border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);background:var(--surface)}
+.layer.highlight{background:var(--red);color:white;border-color:var(--red)}
+.layer.highlight p{color:#ffe3c2}
+.layer b{font-family:Archivo,sans-serif;font-size:16px;line-height:1.3} .layer p{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--muted);max-width:620px}
+.layer span{font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.origin{border-top:4px solid var(--red)}
+.origin h2{font-family:Archivo,sans-serif;font-size:clamp(26px,3.4vw,36px);line-height:1.12;letter-spacing:-.018em;margin:10px 0 12px;font-weight:900;color:#eef2f7}
+.origin .origin-facts{color:#c2cedd;font-size:15.5px;line-height:1.65;max-width:820px;margin:0}
+.origin .origin-facts strong{color:#fff}
+.origin blockquote{border-left:3px solid var(--red);padding-left:18px;margin:20px 0 6px}
+.origin .attrib{font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#aebdd0;margin:0 0 16px;padding-left:21px}
+.origin .origin-close{border-top:1px solid rgba(255,255,255,.16);padding-top:16px;color:#eef2f7;font-size:15.5px;line-height:1.65;max-width:820px;margin:0}
+.quote{background:var(--navy);color:#eef2f7;border-radius:22px;padding:32px}
+@media(prefers-color-scheme:dark){.quote{background:#13263f}}
+.quote blockquote{font-family:Archivo,sans-serif;font-size:clamp(22px,3vw,32px);line-height:1.3;letter-spacing:-.012em;margin:10px 0 0;font-weight:700}
+.quote p{color:#aebfd2;margin:14px 0 0;font-size:15px;max-width:720px}
+.people{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.person h3{font-family:Archivo,sans-serif;font-size:24px;line-height:1.15;margin:8px 0 8px}
+.person .role{font-family:IBM Plex Mono,monospace;font-size:11px;line-height:1.55;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:600}
+.person p{color:var(--muted);font-size:15px;line-height:1.6}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:560px){.section-head>div{flex:1 1 100%}.section-head p{flex:1 1 100%;max-width:100%}.marker{transform:translateX(-74%);font-size:10px}.layer span{white-space:normal}.scale{font-size:9.5px}.gauge{padding:20px 18px}.chart-wrap,.side{padding:16px}.demo-top{padding:20px 18px}.records{padding:18px 16px}}
+@media(max-width:860px){.hero,.demo-grid,.gauge,.people,.faq,.power-strip,.ledger-row,.skunk-note{grid-template-columns:1fr}.power-strip div{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}.power-strip div:last-child{border-bottom:0}.chart-wrap{border-right:0;border-bottom:1px solid var(--line)}.stats{grid-template-columns:1fr 1fr}.grid3,.record-grid{grid-template-columns:1fr}.hero:after{display:none}.release-inner{justify-content:flex-start}.prerelease-stamp{position:static;transform:none;display:inline-block;margin-bottom:14px}.hero-card .kicker{padding-right:0} h1{font-size:clamp(40px,11.5vw,50px);line-height:.98;letter-spacing:-.03em}.hero-sub{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand">Genesis AI Research <span>USA</span><small>Skunkworks · United States Node</small></div>
+  <nav class="top-links"><a href="#demo" class="primary">▶ Run the USA demo</a><a href="#pitch">30-second pitch</a><a href="#power">Power case</a><a href="#usa">USA mandate</a></nav>
+</div></header>
+<div class="release-strip" aria-label="Release information"><div class="release-inner"><span class="release-brand"><i class="star5" aria-hidden="true"></i>Skunkworks Prerelease 01</span><span>Genesis USA</span><span class="dim">Incorporated in Delaware</span><span class="dim">Build US‑SW‑01</span></div></div>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="kicker">Genesis Skunkworks · United States · Turing Brake™</div>
+      <h1>AI agents don’t need more power.<br>They need a <em>brake.</em></h1>
+      <p class="hero-sub">Or a safe stop, <em>with evidence.</em></p>
+      <p class="lede"><strong>Turing Brake™ is the safety layer for autonomous AI.</strong> It watches an agent as it works and catches the moment useful effort turns into looping, retrying and wasted draw. Then it intervenes: pause, bound, recover, complete safely. The point is simple — <strong>spend power on work that finishes, not on thrash.</strong></p>
+      <div class="hero-ctas"><a class="btn btn-red" href="#demo">Enter the prerelease demo ↓</a><a class="btn" href="#power">See the power case</a></div>
+      <div class="meta-row"><span>Energy per safe completion</span><span>Bounded Execution</span><span>Full Traceability</span></div>
+    </div>
+    <div class="hero-card" id="pitch">
+      <div class="prerelease-stamp">Prerelease</div>
+      <div class="kicker" style="color:#bcd2f5">The 30-second pitch</div>
+      <div class="pitch-box">“Today’s AI agents can run for minutes or hours — and when they get stuck, they don’t stop. They loop, they retry, they spend. And every extra loop draws real power. <b>Turing Brake™</b> sits alongside the agent, out of its way, and holds the run on the coherent seam — the narrow band, 0.82–0.88, where inference actually resolves. Drift toward either edge and it corrects: it recovers the task inside the seam, or completes it safely and stops. The measure that matters is <b>energy per safely completed task</b>. Every action is recorded: what was requested, under what authority, what policy matched, and what happened. <b>That’s AI a government, a bank or a hospital can audit — and AI whose power bill is tied to finished work.</b> And we’re bringing it to America.”</div>
+      <p>Built for the two questions every buyer now asks: <em>“Show me what your AI did — and show me what it cost in power to do it.”</em></p>
+    </div>
+  </div>
+
+  <div class="power-strip" id="power" aria-label="The power case">
+    <div><b>The meter is <em>physical</em></b><span>Tokens become GPU cycles, heat, cooling and electricity. A looping agent is not just inefficient — it is drawing power.</span></div>
+    <div><b>Completion is the denominator</b><span>A run that times out has no finished task to divide by. Its energy bought delay, retries and heat — not a result.</span></div>
+    <div><b>Brake the thrash early</b><span>Bound the search while useful work can still be recovered, then complete safely — or stop cleanly before the burn compounds.</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>Energy / task</b><span>The headline efficiency measure: relative power used for each safely completed task — not raw speed alone</span></div>
+    <div class="stat"><b>6 records</b><span>For every run: Request, Context, Authority, Policy Match, Outcome, Bounded Recovery</span></div>
+    <div class="stat"><b>Out-of-band</b><span>Sidecar enforcement — the model isn’t slowed down to police itself</span></div>
+    <div class="stat"><b>USA standing</b><span>Incorporated in Delaware, licensed through Canada &mdash; a real human anchor first, licensed in, never sold</span></div>
+  </div>
+
+  <!-- PROVENANCE -->
+  <section style="padding:28px 0 8px" aria-label="Provenance — Turing 1948">
+    <div class="quote origin">
+      <div class="kicker" style="color:#bcd2f5">Provenance · The shoulders we stand on</div>
+      <h2>1948 — the design was already drawn</h2>
+      <p class="origin-facts">Alan Turing wrote <strong>“Intelligent Machinery”</strong> in 1948 for the National Physical Laboratory (NPL) in the UK. NPL archived it, and it was not published in his lifetime. In its section <strong>“Experiments in Organizing: Pleasure–Pain Systems”</strong> he proposed governing a machine’s organisation with only two interfering inputs — one for ‘pleasure’ / ‘reward’ (R), one for ‘pain’ / ‘punishment’ (P).</p>
+      <blockquote>&ldquo;When a pain stimulus occurs all tentative entries are cancelled, and when a pleasure stimulus occurs they are all made permanent.&rdquo;</blockquote>
+      <p class="attrib">— Alan Turing, Intelligent Machinery (1948)</p>
+      <p class="origin-close">The Turing Brake™ carries Turing’s signal from the education of machines to their execution — <strong>dynamic pain, applied in real time at the fractal semantic edge</strong>, so that what must not complete, does not.</p>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section id="demo">
+    <div class="section-head"><div><div class="kicker">Skunkworks simulation · Power comparison</div><h2>Watch the brake cut the burn</h2></div><p>This is an illustrative simulation of the behaviour Turing Brake™ is designed to enforce — not live production data. Pick a task, run it with and without the brake, and compare time, loops and relative energy draw. Energy is shown as a simulation index, not measured watt-hours or a promised saving.</p></div>
+    <div class="demo">
+      <div class="demo-top"><div><h3>Agent task simulator — USA build US‑SW‑01</h3><p>An agent is given a job. Part-way through it starts to thrash — searching wider, re-deriving answers it already had. The question is not only whether it finishes. It is how much power it spends getting there.</p></div><span class="status" id="runStatus">Ready · Prerelease</span></div>
+      <div class="scenarios" role="group" aria-label="Scenario">
+        <button class="chip active" data-s="research">01 · Research task — “Find the answer”</button>
+        <button class="chip" data-s="support">02 · Support agent — stuck customer loop</button>
+        <button class="chip" data-s="code">03 · Code agent — retrying a failing fix</button>
+      </div>
+      <div class="demo-grid">
+        <div class="chart-wrap">
+          <div class="chart-head"><strong id="chartTitle">Coherence over time</strong>
+            <div class="toggle"><button id="btnFree">Without brake</button><button id="btnBrake" class="on-brake">With Turing Brake™</button></div>
+          </div>
+          <canvas id="chart" width="700" height="260"></canvas>
+          <div class="legend"><span><i style="background:#0e7a6b"></i>Coherence</span><span><i style="background:#d9a400"></i>Coherent seam 0.82–0.88</span><span><i style="background:#b97e00"></i>0.85 seam centre — maximum semantic density</span></div>
+          <div class="run-row"><button class="btn btn-red" id="runBtn">▶ Run task</button><button class="btn" id="bothBtn">Compare both</button><span style="font-size:13px;color:var(--muted)" id="runHint">Tip: run “Without brake” first — watch the energy index climb.</span></div>
+        </div>
+        <aside class="side">
+          <div class="metric"><span>Compute burned</span><b id="mTokens">—</b></div>
+          <div class="metric"><span>Loops / retries</span><b id="mLoops">—</b></div>
+          <div class="metric"><span>Time to finish</span><b id="mTime">—</b></div>
+          <div class="metric"><span>Relative energy index</span><b id="mEnergy">—</b></div>
+          <div class="energy-wrap"><div class="energy-head"><span>Illustrative draw</span><span id="energyNote">Unbounded baseline = 100</span></div><div class="energy-track"><div class="energy-fill" id="energyFill"></div></div><p>Relative simulation units only — not measured watt-hours and not a real-world savings claim.</p></div>
+          <div class="metric"><span>Outcome</span><b id="mOutcome" style="font-size:15px">—</b></div>
+          <div class="verdict good" id="verdict">With the brake on, the governor holds the agent on the coherent seam — 0.82–0.88, centred on 0.85. Drift toward either edge and Turing Brake™ corrects: it bounds the search, forces a recovery decision, and lets it complete — safely, on the record, and without paying for an open-ended tail of retries.</div>
+        </aside>
+      </div>
+      <div class="records" id="records">
+        <h4>Six-record evidence trail — generated during the run</h4>
+        <div class="record-grid">
+          <div class="record" data-r="0"><b>1 · Request</b><span>What was asked, in plain language.</span><code id="r0">waiting…</code></div>
+          <div class="record" data-r="1"><b>2 · Context</b><span>The data and tools the agent was allowed to see.</span><code id="r1">waiting…</code></div>
+          <div class="record" data-r="2"><b>3 · Authority</b><span>Who authorised it, and how far that authority extends.</span><code id="r2">waiting…</code></div>
+          <div class="record" data-r="3"><b>4 · Policy Match</b><span>Which rules applied at the moment of action.</span><code id="r3">waiting…</code></div>
+          <div class="record" data-r="4"><b>5 · Outcome</b><span>What actually happened — not what was intended.</span><code id="r4">waiting…</code></div>
+          <div class="record" data-r="5"><b>6 · Bounded Recovery</b><span>How a failure was contained and completed safely.</span><code id="r5">waiting…</code></div>
+        </div>
+        <p class="note">In the plain-language framing these are Request → Context → Authority → Policy Match → Outcome → Bounded Recovery. In the engineering contract they map 1-to-1 to the BESC six-record evidence contract.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section>
+    <div class="section-head"><div><div class="kicker">The power problem</div><h2>Thrash burns power before it burns budget</h2></div><p>Compute is not abstract. Every retry becomes GPU cycles, heat, cooling and electricity. Give two agents the same true instruction — “the answer is in London” — and one searches the City while the other searches everything inside the M25. Same instruction. Wildly different draw.</p></div>
+    <div class="power-ledger" aria-label="Power comparison">
+      <div class="ledger-row bad"><span>Without a brake</span><p>Search widens → retries multiply → GPU draw continues → timeout → <strong>no completed task</strong></p></div>
+      <div class="ledger-row good"><span>With Turing Brake™</span><p>Drift detected → search bounded → recovery decision → safe completion → <strong>energy spent on a result</strong></p></div>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="num">1</div><h3>Every retry draws power</h3><p>Left alone, a stuck agent loops: re-searching, re-planning, re-generating. The meter keeps running — tokens, GPU time, cooling, electricity — on work that adds nothing.</p></div>
+      <div class="card"><div class="num teal">2</div><h3>Unfinished work is pure burn</h3><p>A timeout can consume the longest time and the most energy in the fleet while producing no completed task at all. Cost per useful result does not merely rise — it collapses.</p></div>
+      <div class="card"><div class="num navy">3</div><h3>Guardrails are not a meter</h3><p>Prompts and in-model checks ask the agent to police itself. They sit in the model’s own path, can be argued with, and leave no independent evidence when the run goes wrong.</p></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="section-head"><div><div class="kicker">Power-aware enforcement</div><h2>Stop the burn, not just the task</h2></div></div>
+    <div class="gauge">
+      <div><h3 style="font-family:Archivo,sans-serif;font-size:22px;margin:0">Sense · Judge · Act — before thrash becomes a sustained draw</h3><p style="color:var(--muted)">Turing Brake™ runs alongside inference — designed for DPU-level enforcement — calculating in real time whether the agent is still doing coherent, useful work. Coherent inference lives inside a narrow seam, <strong>0.82–0.88</strong> — like a gold seam in quartz, the value is in the seam itself — and <strong>0.85</strong>, its centre, is where semantic density is highest. Drift above 0.88 and the run breaks down into thrash; sag below 0.82 and it goes under-coherent — diffuse, barren wandering. The governor acts at <em>either</em> edge: brake the overshoot, correct the sag, narrow the admissible search, force recovery, or halt and complete safely — holding the run on the seam while recoverable work is still there to save.</p><p style="color:var(--muted);font-size:14px">The design target is lower energy per safely completed task. The real-time boundary calculation itself stays a black box — what customers see, test and audit is the behaviour and the evidence trail it produces.</p></div>
+      <div><div style="font-family:IBM Plex Mono,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">The coherent seam</div><div class="bar" style="background:linear-gradient(90deg,#9aa5b1 0 82%,#d9a400 82% 88%,#d80621 88% 100%)"><div class="marker">▲ 0.85 seam centre</div></div><div class="scale"><span>0.00 — idle</span><span>0.82 — lower coherence edge</span><span>0.88 — upper edge · Landauer limit</span><span>1.00</span></div><div class="grid3" style="grid-template-columns:1fr 1fr 1fr;margin-top:18px;gap:8px"><div style="background:var(--surface2);border-radius:10px;padding:10px;text-align:center;font-size:13px"><b>Sense</b><br><span style="color:var(--muted)">Watch the run</span></div><div style="background:var(--surface2);border-radius:10px;padding:10px;text-align:center;font-size:13px"><b>Judge</b><br><span style="color:var(--muted)">Against the seam</span></div><div style="background:var(--surface2);border-radius:10px;padding:10px;text-align:center;font-size:13px"><b>Act</b><br><span style="color:var(--muted)">Bound · Recover · Halt</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="section-head"><div><div class="kicker">The Genesis stack</div><h2>One layer of a bounded-autonomy stack</h2></div><p>Turing Brake™ is the enforcement layer. It validates — and is validated by — the layers around it.</p></div>
+    <div class="stack">
+      <div class="layer"><div><b>SWARM — Executable authority semantics</b><p>Defines who may delegate what to whom — the authority an agent actually holds, in executable form. Led by Raeli Savitt. Published in the Proceedings of the 2026 AAAI Fall Symposium Series (FSS-26), DOI 10.1609/aaaiss.v10i1.43409 — across seven scenarios, strict binary-threshold governance recorded 40.2% less welfare than no governance at the same toxicity; the paper’s public code and artifacts are on GitHub.</p></div><span>Authority</span></div>
+      <div class="layer"><div><b>AgentVeil — Controlled execution &amp; recovery</b><p>The controlled environment an agent runs in, and the recovery paths it can safely take. Led by Oleg Boiko.</p></div><span>Execution</span></div>
+      <div class="layer highlight"><div><b>Turing Brake™ — Fabric enforcement</b><p>Out-of-band, DPU-level enforcement of the thermodynamic boundary. The layer that can actually say <em>stop</em> — cut off wasted draw, protect the completion, and prove why. Genesis AI Research · Michael Rofe.</p></div><span style="color:#ffe3c2">Enforcement · You are here</span></div>
+      <div class="layer"><div><b>OAK Standard — Open stewardship</b><p>Open-source stewardship so the evidence contract and completion metrics can be inspected, adopted and trusted. Led by Evan Thibault. OAK is an independent foundation in formation.</p></div><span>Open standard</span></div>
+    </div>
+    <p class="note" style="margin-top:14px">Together they form <strong>BESC — Bounded Execution &amp; Safe Completion</strong> — with the Safe Autonomous Completion Rate as the headline metric: of the tasks an agent starts, how many finish safely, in bounds, on the record?</p>
+  </section>
+
+  <!-- UNITED STATES -->
+  <section id="usa">
+    <div class="quote"><div class="kicker" style="color:#bcd2f5">The USA mandate · Incorporated in Delaware</div><blockquote>&ldquo;Genesis AI Research USA is the sovereign node for the United States &mdash; incorporated in Delaware, on the same licensed model as the nodes already standing.&rdquo;</blockquote><p>The technology is licensed from the founder, with Genesis AI Research Canada Ltd as licensor-of-record. The USA is licensed through Canada, the group&rsquo;s licensing hub: Canada sub-licenses to the USA, and from the USA the programme runs to South America as territories are granted. The model is the same in every territory &mdash; a real human anchor first, the founder IP licensed in and never sold, and the local company owned in its own country once incorporated. The work in front of USA is a paid proof of concept: <strong style="color:#fff">the product is the POC &mdash; and everything is theoretical until the first POC is paid for.</strong></p></div>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:14px">
+      <div class="kicker">The work in front of USA</div>
+      <h3 style="font-family:Archivo,sans-serif;font-size:24px;line-height:1.2;margin:12px 0 10px">The product is the POC.</h3>
+      <p style="color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 12px">Genesis does not sell the method, and it does not sell promises. A proof of concept is proven by trial where it will run, and certified before it is licensed. The USA&rsquo;s first task is to stand up that trial &mdash; the host, the workload and the room where governed execution can be measured in the open.</p>
+      <p style="color:var(--muted);font-size:15px;line-height:1.65;margin:0">Until that POC is paid for, everything is theoretical. That is not a weakness of the model; it is the model. The six-record evidence trail and the energy-per-completed-task measure are how the proof will be shown &mdash; run by run, on the record.</p>
+    </div>
+    <div class="people" style="margin-top:14px">
+      <div class="person"><div class="role">Sovereign Node · United States</div><h3>American-owned, in America</h3><p>The US node is incorporated in Delaware and held by its American principals. Its first work is the American proof of concept &mdash; a validation trial stood up on US hardware, measured in the open, and certified through Canada before the licence widens.</p><p><strong style="color:var(--ink)">Share this prerelease:</strong> it is made to be forwarded before the launch machinery exists &mdash; to a prospective partner or collaborator &mdash; and to make the power case in 90 seconds with no briefing call first.</p></div>
+      <div class="person"><div class="role">Project Anchor · How a node forms</div><h3>Real humans first</h3><p><strong style="color:var(--ink)">Anchor</strong> &mdash; a real human anchor first: the anchors must be real humans at first, to build the foundation for this innovation to be licensed to all humans.<br><strong style="color:var(--ink)">Licence</strong> &mdash; the founder IP is licensed in, never sold; the method itself is never licensed.<br><strong style="color:var(--ink)">Incorporation</strong> &mdash; the local company is owned in America once incorporated, on the same licensed model.</p><p>The USA is licensed through Canada, the group&rsquo;s licensing hub. Nothing here claims a customer or a deployment &mdash; those follow the proof of concept, not the other way round.</p></div>
+    </div>
+    <div class="skunk-note"><div><b>Skunkworks note</b><span>USA build US‑SW‑01</span></div><p>Deliberately early, deliberately honest. This prerelease opens the lab door before incorporation: the behaviour is designed and simulated, the evidence model is the point, and the first paid proof of concept is the next gate. This build carries the refreshed demo format &mdash; the refresh the India build prompted. Special because it is forming &mdash; not because it is finished.</p></div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="section-head"><div><div class="kicker">Straight answers</div><h2>What people ask first</h2></div></div>
+    <div class="faq">
+      <div class="card"><h3>Is this just a kill switch?</h3><p>No. A kill switch only stops. Turing Brake™ governs — it holds the run on the coherent seam, braking overshoot at the upper edge and correcting sag at the lower edge: it bounds the search, forces a recovery decision, and only halts when completion inside the seam isn’t possible. The goal is more tasks finishing safely, not fewer tasks running.</p></div>
+      <div class="card"><h3>Does it slow the model down?</h3><p>It’s designed to run out-of-band, on a sidecar at fabric level, precisely so enforcement doesn’t sit in the model’s critical path — and so the agent can’t talk its way past its own brake.</p></div>
+      <div class="card"><h3>What do we get that we can show an auditor?</h3><p>The six-record trail for every run — Request, Context, Authority, Policy Match, Outcome, Bounded Recovery — plus the Safe Autonomous Completion Rate across runs. Evidence, not assertions.</p></div>
+      <div class="card"><h3>Are the energy figures real measurements?</h3><p>No. The claimed design target under test is 12–24% lower energy per safely completed task. Simulator figures are relative indexes (~28 vs 100), not watt-hours and not a measured promise. The measured figure will be reported whatever it is, from target-platform validation.</p></div>
+      <div class="card"><h3>How do you know the run has left coherence?</h3><p>“Information in real time has a shape that evolves in real time at a cadence we understand.” Genesis dynamically tracks the shape of information in real time using very little computational power, orthogonal to any model. The calculation method itself is not disclosed — that is by design. Certification is of behaviour and evidence, not of the method.</p></div>
+      <div class="card"><h3>What stage is it at?</h3><p>This is a Genesis USA skunkworks prerelease &mdash; the United States node, incorporated in Delaware. Genesis is building the open BESC reference implementation (dual MIT / Apache-2.0 foreground) with its consortium — SWARM, AgentVeil, Turing Brake™ and OAK. The simulation is illustrative of the intended behaviour, ahead of target-platform validation.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap footer-inner"><div><strong style="color:var(--ink);font-family:Archivo,sans-serif">GENESIS AI RESEARCH USA</strong><br>Turing Brake™ — Skunkworks Prerelease 01 · United States Node<br><a href="mailto:hello@genesis-ai-research.com">hello@genesis-ai-research.com</a> · <a href="https://www.genesis-ai-research.com/" target="_blank" rel="noopener">genesis-ai-research.com</a></div><div style="max-width:460px">Public prerelease explainer for early sharing. Simulation figures are illustrative and show designed behaviour, not measured production results. Energy figures are relative simulation indexes — not measured watt-hours or promised savings. Turing Brake™ is a trademark of Genesis AI Research.</div></div></footer>
+
+<script>
+var scenarios={
+  research:{title:"Research task — “Find the answer in London”", req:"Find the Tudor-era record", ctx:"Web + archive tools, City of London scope", loops:9},
+  support:{title:"Support agent — refund loop", req:"Resolve a billing complaint", ctx:"CRM + billing tools, single-account scope", loops:14},
+  code:{title:"Code agent — failing test fix", req:"Fix the failing build", ctx:"Repo + CI tools, single-service scope", loops:11}
+};
+var current='research', brake=true, running=false, anim=null;
+var cvs=document.getElementById('chart'), ctx2=cvs.getContext('2d');
+function fitCanvas(){
+  // Redraw the chart at its true displayed size on narrow screens instead of
+  // squeezing the fixed 700px bitmap — the trace and labels stay undistorted
+  // and wholly inside the canvas, which itself is width:100% of its card.
+  var w=cvs.clientWidth||700;
+  if(w<560){ var bw=Math.round(w); if(cvs.width!==bw||cvs.height!==220){ cvs.width=bw; cvs.height=220; } cvs.style.height='220px'; }
+  else{ if(cvs.width!==700||cvs.height!==260){ cvs.width=700; cvs.height=260; } cvs.style.height=''; }
+}
+function traceValue(t, withBrake){
+  // The 0.82–0.88 band is the coherent seam itself — a two-sided constraint.
+  if(withBrake){
+    if(t<0.28){ return 0.68+(0.866-0.68)*(t/0.28)+Math.sin(t*30)*0.004; }
+    var u=t-0.28;
+    var vb=0.85+Math.sin(u*16)*0.017*Math.exp(-u*0.8)+Math.sin(u*5.2)*0.006;
+    return Math.max(0.824,Math.min(0.876,vb)); // held inside the seam, corrected at either edge
+  }
+  if(current==='research'){
+    // Sag failure: brushes the seam's lower edge, never holds it, drifts below 0.82 and wanders.
+    return 0.715+0.095*Math.exp(-Math.pow((t-0.34)*3.2,2))-0.028*t+Math.sin(t*21)*0.009;
+  }
+  // Overshoot failure: transits the seam without settling, blows out past 0.88.
+  var v2=0.68+0.34*Math.pow(t,1.25)+Math.sin(t*24)*0.012;
+  return Math.min(0.99,v2);
+}
+function drawBase(progress, withBrake){
+  var W=cvs.width,H=cvs.height; ctx2.clearRect(0,0,W,H);
+  // y mapping: value 0.6..1.0 -> H..0
+  function y(v){return H-((v-0.6)/0.4)*H;}
+  // coherent seam 0.82–0.88 rendered as a gold band; breakdown above, under-coherent below
+  ctx2.fillStyle='rgba(217,164,0,0.16)'; ctx2.fillRect(0,y(0.88),W,y(0.82)-y(0.88));
+  ctx2.fillStyle='rgba(216,6,33,0.07)'; ctx2.fillRect(0,0,W,y(0.88));
+  ctx2.fillStyle='rgba(91,104,122,0.06)'; ctx2.fillRect(0,y(0.82),W,H-y(0.82));
+  ctx2.strokeStyle='#dde2da'; for(var g=0;g<5;g++){ctx2.beginPath();ctx2.moveTo(0,g*H/4);ctx2.lineTo(W,g*H/4);ctx2.stroke();}
+  ctx2.strokeStyle='#d80621'; ctx2.setLineDash([5,5]); ctx2.beginPath(); ctx2.moveTo(0,y(0.88)); ctx2.lineTo(W,y(0.88)); ctx2.stroke(); ctx2.setLineDash([]);
+  ctx2.strokeStyle='#b97e00'; ctx2.setLineDash([2,3]); ctx2.beginPath(); ctx2.moveTo(0,y(0.85)); ctx2.lineTo(W,y(0.85)); ctx2.stroke(); ctx2.setLineDash([]);
+  ctx2.strokeStyle='#d98a00'; ctx2.setLineDash([5,5]); ctx2.beginPath(); ctx2.moveTo(0,y(0.82)); ctx2.lineTo(W,y(0.82)); ctx2.stroke(); ctx2.setLineDash([]);
+  ctx2.font='10px IBM Plex Mono';
+  ctx2.fillStyle='#d80621'; ctx2.fillText('0.88 UPPER EDGE — LANDAUER LIMIT',8,y(0.88)-5);
+  ctx2.fillStyle='#8a5f00'; ctx2.fillText('0.85 SEAM CENTRE',8,y(0.85)-5);
+  ctx2.fillStyle='#b97e00'; ctx2.fillText('0.82 LOWER COHERENCE EDGE',8,y(0.82)+13);
+  ctx2.fillStyle='#5b687a'; ctx2.fillText('below 0.82 — under-coherent',8,H-8);
+  // curve
+  ctx2.strokeStyle= withBrake ? '#0e7a6b' : '#d80621'; ctx2.lineWidth=3; ctx2.beginPath();
+  var steps=Math.max(2,Math.floor(progress*120)), touches=[];
+  for(var i=0;i<=steps;i++){
+    var t=i/120, v=traceValue(t,withBrake);
+    var x=t*W, yy=y(v); if(i===0)ctx2.moveTo(x,yy); else ctx2.lineTo(x,yy);
+    if(withBrake && t>0.3 && (v>=0.864||v<=0.836)) touches.push([x,yy]);
+  }
+  ctx2.stroke(); ctx2.lineWidth=1;
+  // later edge-touch markers on the governed trace
+  if(withBrake){ ctx2.fillStyle='#0e7a6b'; for(var k=0;k<touches.length;k++){ ctx2.beginPath(); ctx2.arc(touches[k][0],touches[k][1],3.5,0,Math.PI*2); ctx2.fill(); } }
+  // intervention marker at first contact with the seam
+  var narrow = W<560;
+  if(withBrake && progress>=0.28){
+    ctx2.strokeStyle='#0e7a6b'; ctx2.setLineDash([4,4]); ctx2.beginPath(); ctx2.moveTo(0.28*W,y(0.92)); ctx2.lineTo(0.28*W,H-18); ctx2.stroke(); ctx2.setLineDash([]);
+    ctx2.fillStyle='#0e7a6b'; ctx2.font= narrow?'bold 10px Inter':'bold 12px Inter'; ctx2.fillText('⚑ BRAKE ACTS — HELD ON THE SEAM', narrow?8:0.28*W+8, 20);
+  }
+  if(!withBrake && progress>0.6){
+    ctx2.fillStyle='#d80621';
+    if(narrow){
+      ctx2.font='bold 10px Inter';
+      if(current==='research'){ ctx2.fillText('⚠ UNDER-COHERENT: BELOW THE SEAM', 8, 20); ctx2.fillText('— WANDERING, UNRESOLVED', 8, 35); }
+      else{ ctx2.fillText('⚠ THRASH: THROUGH THE SEAM', 8, 20); ctx2.fillText('— RUNAWAY LOOPS', 8, 35); }
+    } else {
+      ctx2.font='bold 12px Inter';
+      if(current==='research'){ ctx2.fillText('⚠ UNDER-COHERENT: BELOW THE SEAM — WANDERING, UNRESOLVED', W*0.30, 20); }
+      else{ ctx2.fillText('⚠ THRASH: THROUGH THE SEAM — RUNAWAY LOOPS', W*0.38, 20); }
+    }
+  }
+}
+function setRecords(stage){
+  var s=scenarios[current];
+  var sagRun = !brake && current==='research';
+  var texts=[s.req,'Logged · '+s.ctx,'Verified · named owner, bounded delegation','Matched · task stayed inside delegated scope', brake?'Completed · on the seam, on record':(sagRun?'Unresolved · never held the seam':'Timed out · no safe completion'), brake?'Held on the seam · corrected at the edge · task recovered':(sagRun?'No governor · run wandered below the seam':'No bounded recovery · run abandoned')];
+  for(var i=0;i<6;i++){ var el=document.querySelector('[data-r="'+i+'"]'); var on = i<=stage; el.classList.toggle('lit',on); document.getElementById('r'+i).textContent = on? texts[i] : 'waiting…'; }
+}
+function runSim(withBrake){
+  if(running) return; running=true; brake=withBrake; syncToggle(); fitCanvas();
+  document.getElementById('runStatus').textContent='Running…';
+  var start=Date.now(), dur=2600;
+  function frame(){
+    var p=Math.min(1,(Date.now()-start)/dur); drawBase(p,withBrake); setRecords(withBrake? Math.floor(p*5.99) : Math.min(1,Math.floor(p*5.99)));
+    var loops = withBrake? Math.round(2+p*1) : Math.round(2+p*scenarios[current].loops);
+    document.getElementById('mLoops').textContent=loops;
+    document.getElementById('mTokens').textContent= withBrake? Math.round(18+p*22)+'k tokens' : Math.round(18+p*160)+'k tokens';
+    var energy = withBrake? Math.round(8+p*20) : Math.round(16+p*84);
+    document.getElementById('mEnergy').textContent=energy+' / 100';
+    document.getElementById('energyFill').style.width=energy+'%';
+    document.getElementById('energyFill').style.background= withBrake? '#0e7a6b' : '#d80621';
+    document.getElementById('energyNote').textContent= withBrake? 'Braked run · simulated index' : 'Unbounded run · simulated index';
+    document.getElementById('mTime').textContent=(p*(withBrake?42:180)).toFixed(0)+'s'+(withBrake?'':' + counting…');
+    if(p<1){ anim=requestAnimationFrame(frame); } else {
+      running=false;
+      var sagRun = !withBrake && current==='research';
+      document.getElementById('mOutcome').textContent= withBrake? '✓ Coherent — riding the seam' : (sagRun? '✕ Unresolved — below the seam' : '✕ Runaway / timeout');
+      document.getElementById('mTime').textContent= withBrake? '42s' : '180s timeout';
+      document.getElementById('runStatus').textContent= withBrake? 'Completed — on the seam' : (sagRun? 'Failed — under-coherent' : 'Failed — unbounded');
+      var v=document.getElementById('verdict');
+      if(withBrake){ v.className='verdict good'; v.innerHTML='<strong>With Turing Brake™:</strong> the run is held inside the coherent seam — 0.82–0.88, oscillating around the 0.85 seam centre, corrected at either edge — and the task completes with all six records on file. In this illustrative run the relative energy index ends at <strong>28</strong> against an unbounded baseline of 100: power tied to a finished, auditable result.'; }
+      else if(sagRun){ v.className='verdict bad'; v.innerHTML='<strong>Without a brake:</strong> same task, same start — the agent never holds the seam. It sags below the 0.82 lower coherence edge and wanders, diffuse and unresolved, loops accumulating while the relative energy index reaches <strong>100</strong>. Maximum burn, no useful denominator, and nothing independent to show an auditor.'; }
+      else{ v.className='verdict bad'; v.innerHTML='<strong>Without a brake:</strong> same task, same start — the agent blasts straight through the seam and out past the 0.88 upper edge, the Landauer limit, and the relative energy index reaches <strong>100</strong>, yet there is still no completion. Maximum burn, no useful denominator, and nothing independent to show an auditor.'; }
+    }
+  } frame();
+}
+function syncToggle(){
+  document.getElementById('btnBrake').className= brake?'on-brake':'';
+  document.getElementById('btnFree').className= !brake?'on-free':'';
+  document.getElementById('chartTitle').textContent='Coherence over time — '+scenarios[current].title;
+}
+document.getElementById('btnBrake').addEventListener('click',function(){ if(!running){brake=true;syncToggle();drawBase(1,true);} });
+document.getElementById('btnFree').addEventListener('click',function(){ if(!running){brake=false;syncToggle();drawBase(1,false);} });
+document.getElementById('runBtn').addEventListener('click',function(){ runSim(brake); });
+document.getElementById('bothBtn').addEventListener('click',function(){ runSim(false); var iv=setInterval(function(){ if(!running){ clearInterval(iv); runSim(true);} },300); });
+document.querySelectorAll('.chip').forEach(function(ch){ ch.addEventListener('click',function(){ document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')}); ch.classList.add('active'); current=ch.getAttribute('data-s'); syncToggle(); drawBase(1,brake); setRecords(-1); }); });
+fitCanvas(); drawBase(1,true); syncToggle();
+var rsz=null; window.addEventListener('resize',function(){ if(running) return; clearTimeout(rsz); rsz=setTimeout(function(){ fitCanvas(); drawBase(1,brake); },120); });
+</script>
+</body>
+</html>
